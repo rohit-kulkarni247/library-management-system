@@ -1,10 +1,11 @@
+
 package com.example.library.service;
 
 import com.example.library.entity.Book;
 import com.example.library.repository.BookRepository;
+import com.example.library.exception.BookNotFoundException;
+
 import org.springframework.stereotype.Service;
-import org.springframework.web.server.ResponseStatusException;
-import org.springframework.http.HttpStatus;
 
 import java.util.List;
 
@@ -13,7 +14,6 @@ public class BookService {
 
     private final BookRepository bookRepository;
 
-    // Constructor Injection
     public BookService(BookRepository bookRepository) {
         this.bookRepository = bookRepository;
     }
@@ -23,8 +23,7 @@ public class BookService {
 
         return bookRepository.findById(id)
                 .orElseThrow(() ->
-                        new ResponseStatusException(
-                                HttpStatus.NOT_FOUND,
+                        new BookNotFoundException(
                                 "Book not found with ID: " + id
                         )
                 );
@@ -36,7 +35,7 @@ public class BookService {
         return bookRepository.findAll();
     }
 
-    // Add a new book
+    // Add book
     public Book addBook(Book book) {
 
         book.setId(null);
@@ -44,7 +43,7 @@ public class BookService {
         return bookRepository.save(book);
     }
 
-    // Update an existing book
+    // Update book
     public Book updateBook(Long id, Book updatedBook) {
 
         Book existingBook = getBookById(id);
@@ -57,7 +56,7 @@ public class BookService {
         return bookRepository.save(existingBook);
     }
 
-    // Delete a book
+    // Delete book
     public void deleteBook(Long id) {
 
         Book existingBook = getBookById(id);
@@ -65,7 +64,7 @@ public class BookService {
         bookRepository.delete(existingBook);
     }
 
-    // Copy an existing book
+    // Copy book
     public Book copyBook(Long id) {
 
         Book existingBook = getBookById(id);
@@ -80,4 +79,3 @@ public class BookService {
         return bookRepository.save(copiedBook);
     }
 }
-
